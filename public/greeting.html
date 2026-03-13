@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hello!</title>
+</head>
+<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#ffffff;font-family:sans-serif;">
+  <div style="background:#7b5fc5;color:white;border-radius:12px;padding:2rem;width:100%;max-width:360px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+    <p id="greeting" style="font-size:24px;font-weight:600;margin:0 0 1.5rem;">Loading...</p>
+    <a href="/" style="font-size:14px;color:white;text-decoration:none;background:#5a2ea6;padding:8px 20px;border-radius:8px;display:inline-block;transition:0.3s;"
+       onmouseover="this.style.background='#42207a'"
+       onmouseout="this.style.background='#5a2ea6'">
+      Go back
+    </a>
+  </div>
+
+  <script>
+    fetch('/greet')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('greeting').textContent = data.name ? `Hello, ${data.name}!` : 'Hello, Stranger!';
+      })
+      .catch(() => {
+        document.getElementById('greeting').textContent = 'Something went wrong.';
+      });
+  </script>
+</body>
+</html>
